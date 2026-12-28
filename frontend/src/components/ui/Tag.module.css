@@ -1,0 +1,26 @@
+.tag {
+  @apply inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5;
+}
+
+.neutral {
+  @apply bg-raised text-muted;
+}
+.ink {
+  @apply bg-raised text-ink;
+}
+.accent {
+  @apply bg-accent/15 text-accent;
+}
+.warn {
+  @apply bg-warn/15 text-warn;
+}
+.danger {
+  @apply bg-danger/15 text-danger;
+}
+
+.mono {
+  @apply font-mono;
+}
+.bold {
+  @apply text-[10px] font-semibold;
+}

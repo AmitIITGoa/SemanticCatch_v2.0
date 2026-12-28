@@ -1,0 +1,18 @@
+.root {
+  @apply flex min-h-[55vh] flex-col items-center justify-center text-center;
+}
+.title {
+  @apply mt-5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl;
+}
+.subtitle {
+  @apply mt-2 max-w-md text-sm text-muted;
+}
+.highlights {
+  @apply mt-8 flex flex-wrap items-center justify-center gap-3;
+}
+.highlight {
+  @apply flex items-center gap-2 rounded-full border border-line/60 bg-surface/40 px-4 py-2.5 text-sm text-muted;
+}
+.highlight svg {
+  @apply h-4 w-4 text-accent;
+}

@@ -1,0 +1,41 @@
+.track {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 9999;
+  height: 3px;
+  overflow: hidden;
+  background: rgb(var(--accent) / 0.16);
+  pointer-events: none;
+}
+
+.bar {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: 0 999px 999px 0;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--accent) / 0),
+    rgb(var(--accent)),
+    rgb(83 235 180)
+  );
+  box-shadow: 0 0 10px rgb(var(--accent) / 0.75);
+  animation: loading-line 1.05s ease-in-out infinite;
+}
+
+@keyframes loading-line {
+  from {
+    transform: translateX(-110%);
+  }
+
+  to {
+    transform: translateX(350%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    width: 100%;
+    animation: none;
+  }
+}

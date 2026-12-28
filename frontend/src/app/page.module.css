@@ -1,0 +1,10 @@
+.shell {
+  @apply flex h-screen overflow-hidden bg-app text-ink;
+}
+.main {
+  @apply flex min-w-0 flex-1 flex-col;
+}
+
+.authLoading {
+  @apply grid min-h-screen place-items-center bg-app text-sm text-muted;
+}

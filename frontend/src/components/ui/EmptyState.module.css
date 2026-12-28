@@ -1,0 +1,12 @@
+.root {
+  @apply flex h-40 flex-col items-center justify-center text-center text-xs text-faint;
+}
+.icon {
+  @apply mb-2 h-6 w-6;
+}
+.title {
+  @apply text-muted;
+}
+.description {
+  @apply mt-1 text-[11px];
+}

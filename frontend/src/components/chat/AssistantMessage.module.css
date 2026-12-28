@@ -1,0 +1,9 @@
+.row {
+  @apply flex gap-4;
+}
+.avatar {
+  @apply mt-0.5;
+}
+.body {
+  @apply min-w-0 flex-1 space-y-3;
+}

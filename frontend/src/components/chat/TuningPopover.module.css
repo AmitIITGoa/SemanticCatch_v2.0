@@ -1,0 +1,27 @@
+.root {
+  @apply absolute right-3 top-full z-20 mt-1 w-[min(520px,calc(100vw-1.5rem))] rounded-2xl border border-line/70 bg-sidebar p-4 shadow-2xl sm:right-4;
+}
+
+.mobileToggles {
+  @apply mb-3 flex items-center gap-2 sm:hidden;
+}
+
+.fields {
+  @apply grid grid-cols-1 gap-4 sm:grid-cols-2;
+}
+
+.fullRow {
+  @apply sm:col-span-2;
+}
+
+.label {
+  @apply text-[11px] font-medium text-muted;
+}
+
+.adaptSelect {
+  @apply mt-1.5;
+}
+
+.promptInput {
+  @apply mt-1.5;
+}

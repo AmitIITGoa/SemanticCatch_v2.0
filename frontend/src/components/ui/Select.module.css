@@ -1,0 +1,7 @@
+.bare {
+  @apply max-w-[200px] truncate rounded-lg bg-transparent px-2 py-1.5 text-sm font-semibold text-ink transition hover:bg-surface focus:outline-none;
+}
+
+.boxed {
+  @apply w-full rounded-lg border border-line/70 bg-surface px-2.5 py-1.5 text-xs text-ink transition hover:bg-raised focus:border-accent focus:outline-none;
+}

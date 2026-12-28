@@ -1,0 +1,43 @@
+.root {
+  @apply flex h-full min-h-0 flex-col;
+}
+
+.header {
+  @apply px-3 py-3;
+}
+
+.heading {
+  @apply inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink/70;
+}
+
+.headingIcon {
+  @apply h-3.5 w-3.5;
+}
+
+.deleteIcon {
+  @apply h-3 w-3;
+}
+
+.list {
+  @apply min-h-0 flex-1 space-y-1 overflow-y-auto px-2 pb-3;
+}
+
+.row {
+  @apply flex items-stretch gap-0.5 rounded-xl border border-transparent bg-app/40;
+}
+
+.row.active {
+  @apply border-accent/40 bg-accent/10;
+}
+
+.select {
+  @apply min-w-0 flex-1 rounded-xl px-3 py-2.5 text-left transition hover:bg-app/80;
+}
+
+.title {
+  @apply block truncate text-sm font-medium text-ink;
+}
+
+.meta {
+  @apply mt-0.5 flex flex-wrap items-center gap-1 text-[10px] text-ink/55;
+}

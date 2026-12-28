@@ -1,0 +1,6 @@
+.row {
+  @apply flex justify-end;
+}
+.bubble {
+  @apply max-w-[85%] whitespace-pre-wrap rounded-3xl bg-surface px-5 py-2.5 text-[15px] leading-7 text-ink;
+}

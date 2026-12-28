@@ -1,0 +1,23 @@
+.root {
+  @apply flex h-full min-h-0 flex-col;
+}
+
+.header {
+  @apply flex items-center gap-2 px-3 py-3;
+}
+.tabs {
+  @apply flex flex-1 items-center gap-1 rounded-xl bg-app/60 p-1;
+}
+.tabIcon {
+  @apply h-3.5 w-3.5;
+}
+.tabLabel {
+  @apply inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-ink/80;
+}
+.actionIcon {
+  @apply h-4 w-4;
+}
+
+.body {
+  @apply min-h-0 flex-1 space-y-1.5 overflow-y-auto px-3 pb-3;
+}

@@ -1,0 +1,43 @@
+.desktop {
+  @apply hidden w-[340px] shrink-0 flex-col bg-sidebar md:flex;
+}
+
+.drawerRoot {
+  @apply fixed inset-0 z-40 md:hidden;
+}
+.backdrop {
+  @apply absolute inset-0 bg-black/60;
+}
+.drawer {
+  @apply absolute inset-y-0 left-0 flex w-[88%] max-w-[340px] flex-col bg-sidebar shadow-2xl;
+}
+
+.header {
+  @apply flex items-center justify-between px-4 pb-3 pt-4;
+}
+.brand {
+  @apply flex items-center gap-2.5;
+}
+.brandText {
+  @apply leading-tight;
+}
+.title {
+  @apply text-sm font-semibold text-ink;
+}
+.tagline {
+  @apply text-[11px] text-faint;
+}
+
+.closeButton {
+  @apply md:hidden;
+}
+.closeIcon {
+  @apply h-4 w-4;
+}
+
+.telemetry {
+  @apply px-3 pb-3;
+}
+.inspector {
+  @apply min-h-0 flex-1 border-t border-line/60;
+}

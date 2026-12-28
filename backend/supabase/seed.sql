@@ -1,0 +1,1 @@
+-- Optional seed data for `supabase db reset` (local). Remote chat history is created by the app.

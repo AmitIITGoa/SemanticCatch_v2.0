@@ -1,0 +1,27 @@
+.ghost {
+  @apply text-muted transition hover:bg-surface disabled:opacity-30 disabled:hover:bg-transparent;
+}
+
+.xs {
+  @apply rounded-md p-1;
+}
+.sm {
+  @apply rounded-lg p-1.5;
+}
+.md {
+  @apply rounded-lg p-2;
+}
+
+.default {
+  @apply hover:text-ink;
+}
+.danger {
+  @apply hover:text-danger;
+}
+.warn {
+  @apply hover:text-warn;
+}
+
+.solid {
+  @apply mb-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-app transition hover:bg-white disabled:cursor-not-allowed disabled:bg-raised disabled:text-faint;
+}

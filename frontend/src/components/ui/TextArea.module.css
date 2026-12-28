@@ -1,0 +1,3 @@
+.textarea {
+  @apply max-h-[200px] flex-1 resize-none bg-transparent px-2 py-2 text-[15px] leading-6 text-ink placeholder:text-faint focus:outline-none disabled:opacity-60;
+}

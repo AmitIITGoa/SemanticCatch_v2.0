@@ -1,0 +1,17 @@
+.toggle {
+  @apply flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs text-muted transition hover:bg-surface hover:text-ink;
+}
+
+.track {
+  @apply relative h-4 w-7 rounded-full bg-raised transition-colors;
+}
+.trackOn {
+  @apply bg-accent;
+}
+
+.thumb {
+  @apply absolute left-0.5 top-0.5 h-3 w-3 rounded-full bg-white transition-all;
+}
+.thumbOn {
+  @apply left-3.5;
+}

@@ -1,0 +1,10 @@
+.chip {
+  @apply rounded-full border border-line/70 text-xs text-muted transition hover:bg-surface hover:text-ink disabled:opacity-50;
+}
+
+.sm {
+  @apply px-3 py-1;
+}
+.md {
+  @apply px-3 py-1.5;
+}

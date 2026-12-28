@@ -1,0 +1,28 @@
+.card {
+  @apply rounded-xl border border-line/60 bg-surface/60 p-3;
+}
+.highlight {
+  @apply border-accent/30 bg-accent/10;
+}
+
+.header {
+  @apply flex items-center justify-between text-[11px] font-medium text-muted;
+}
+
+.icon {
+  @apply text-faint;
+}
+.highlight .icon {
+  @apply text-accent;
+}
+
+.value {
+  @apply mt-1.5 text-xl font-semibold tracking-tight text-ink;
+}
+.highlight .value {
+  @apply text-accent;
+}
+
+.sub {
+  @apply mt-0.5 truncate text-[11px] text-faint;
+}

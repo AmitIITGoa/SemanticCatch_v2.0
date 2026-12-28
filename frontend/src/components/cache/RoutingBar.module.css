@@ -1,0 +1,43 @@
+.root {
+  @apply rounded-xl border border-line/60 bg-surface/60 p-3;
+}
+
+.header {
+  @apply flex items-center justify-between text-[11px] font-medium text-muted;
+}
+.rejected {
+  @apply text-faint;
+}
+
+.bar {
+  @apply mt-2 flex h-1.5 w-full overflow-hidden rounded-full bg-raised;
+}
+.segment {
+  @apply transition-all duration-500;
+}
+
+.reuse {
+  @apply bg-accent;
+}
+.adapt {
+  @apply bg-warn;
+}
+.generate {
+  @apply bg-muted/60;
+}
+
+.legend {
+  @apply mt-2 grid grid-cols-3 gap-1 text-[11px];
+}
+.legendLabel {
+  @apply flex items-center gap-1.5 text-muted;
+}
+.dot {
+  @apply h-2 w-2 rounded-full;
+}
+.legendValue {
+  @apply mt-0.5 font-medium text-ink;
+}
+.legendLatency {
+  @apply ml-1 font-normal text-faint;
+}

@@ -1,0 +1,19 @@
+.pill {
+  @apply hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium sm:inline-flex;
+}
+.ok {
+  @apply bg-accent/15 text-accent;
+}
+.bad {
+  @apply bg-danger/15 text-danger;
+}
+
+.dot {
+  @apply h-1.5 w-1.5 rounded-full;
+}
+.dotOk {
+  @apply bg-accent;
+}
+.dotBad {
+  @apply bg-danger;
+}

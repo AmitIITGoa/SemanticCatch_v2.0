@@ -1,0 +1,24 @@
+.mark {
+  @apply flex shrink-0 items-center justify-center rounded-full;
+}
+
+.filled {
+  @apply bg-accent text-white;
+}
+.bordered {
+  @apply border border-line/70 text-ink;
+}
+
+.md {
+  @apply h-8 w-8;
+}
+.md .icon {
+  @apply h-4 w-4;
+}
+
+.lg {
+  @apply h-12 w-12;
+}
+.lg .icon {
+  @apply h-6 w-6;
+}

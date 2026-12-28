@@ -1,0 +1,46 @@
+.root {
+  @apply rounded-xl border border-line/60 bg-sidebar/60 px-3.5 py-2.5 text-xs;
+}
+
+.top {
+  @apply flex flex-wrap items-center justify-between gap-2;
+}
+
+.path {
+  @apply inline-flex items-center gap-1.5 font-medium;
+}
+.accent {
+  @apply text-accent;
+}
+.warn {
+  @apply text-warn;
+}
+.muted {
+  @apply text-muted;
+}
+
+.score {
+  @apply font-normal text-faint;
+}
+
+.latency {
+  @apply font-mono text-faint;
+}
+
+.tokens {
+  @apply mt-2 flex flex-wrap gap-x-5 gap-y-1 border-t border-line/50 pt-2 text-muted;
+}
+
+.strong {
+  @apply font-medium text-ink;
+}
+.saved {
+  @apply text-accent;
+}
+.faint {
+  @apply text-faint;
+}
+
+.reason {
+  @apply text-warn;
+}

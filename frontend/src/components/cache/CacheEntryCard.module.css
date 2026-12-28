@@ -1,0 +1,31 @@
+.card {
+  @apply rounded-xl border border-transparent p-2.5 text-xs transition hover:border-line/60 hover:bg-surface/60;
+}
+
+.top {
+  @apply flex items-start justify-between gap-2;
+}
+.prompt {
+  @apply line-clamp-2 font-medium text-ink;
+}
+
+.delete {
+  @apply shrink-0 opacity-0;
+}
+.card:hover .delete {
+  opacity: 1;
+}
+.deleteIcon {
+  @apply h-3.5 w-3.5;
+}
+
+.response {
+  @apply mt-1 line-clamp-2 text-[11px] text-muted;
+}
+
+.tags {
+  @apply mt-2 flex flex-wrap items-center gap-1.5 text-[10px];
+}
+.tagIcon {
+  @apply h-2.5 w-2.5;
+}

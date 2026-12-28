@@ -1,0 +1,17 @@
+.base {
+  @apply flex items-center rounded-lg text-xs font-medium transition;
+}
+
+.ghost {
+  @apply gap-1.5 px-2.5 py-1.5 text-muted hover:bg-surface hover:text-ink;
+}
+.ghost.active {
+  @apply bg-surface text-ink;
+}
+
+.tab {
+  @apply flex-1 justify-center gap-1.5 px-2.5 py-1.5 text-muted hover:text-ink;
+}
+.tab.active {
+  @apply bg-surface text-ink;
+}
