@@ -7,3 +7,18 @@
 .body {
   @apply min-w-0 flex-1 space-y-3;
 }
+.actions {
+  @apply -mt-1 flex items-center gap-1;
+}
+.actionIcon {
+  @apply h-4 w-4;
+}
+.stopIcon {
+  @apply h-3 w-3;
+}
+.copied {
+  @apply text-accent;
+}
+.speaking {
+  @apply animate-pulse text-accent;
+}

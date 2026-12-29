@@ -18,6 +18,18 @@
 .sendIcon {
   @apply h-5 w-5;
 }
+.stopIcon {
+  @apply h-3.5 w-3.5;
+}
+.micButton {
+  @apply mb-0.5 shrink-0;
+}
+.micListening {
+  @apply mb-0.5 shrink-0 animate-pulse text-danger hover:text-danger;
+}
+.voiceError {
+  @apply mt-1.5 text-center text-xs text-danger;
+}
 
 .footnote {
   @apply mt-2 text-center text-[11px] text-faint;

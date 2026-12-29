@@ -1,7 +1,21 @@
-import { useState, type FormEvent, type KeyboardEvent } from "react";
-import { ArrowUp } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { ArrowUp, Mic, Square } from "lucide-react";
 import { Chip, IconButton, TextArea } from "@/components/ui";
 import styles from "./Composer.module.css";
+
+interface SpeechRecognitionInstance {
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  onresult: ((e: { results: ArrayLike<{ 0: { transcript: string } }> }) => void) | null;
+  onerror: ((e: { error: string }) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+  abort: () => void;
+}
+
+type SpeechRecognitionCtor = new () => SpeechRecognitionInstance;
 
 interface ComposerProps {
   isLoading: boolean;
@@ -20,11 +34,77 @@ export function Composer({
   onSendMessage,
 }: ComposerProps) {
   const [input, setInput] = useState("");
+  const [listening, setListening] = useState(false);
+  const [voiceSupported, setVoiceSupported] = useState(false);
+  const [voiceError, setVoiceError] = useState<string | null>(null);
+  const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
+  const baseInputRef = useRef("");
+
+  useEffect(() => {
+    const win = window as unknown as {
+      SpeechRecognition?: SpeechRecognitionCtor;
+      webkitSpeechRecognition?: SpeechRecognitionCtor;
+    };
+    setVoiceSupported(Boolean(win.SpeechRecognition ?? win.webkitSpeechRecognition));
+    return () => {
+      recognitionRef.current?.abort();
+    };
+  }, []);
+
+  const toggleVoice = () => {
+    if (listening) {
+      recognitionRef.current?.stop();
+      return;
+    }
+
+    const win = window as unknown as {
+      SpeechRecognition?: SpeechRecognitionCtor;
+      webkitSpeechRecognition?: SpeechRecognitionCtor;
+    };
+    const Ctor = win.SpeechRecognition ?? win.webkitSpeechRecognition;
+    if (!Ctor) return;
+
+    const recognition = new Ctor();
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.lang = navigator.language || "en-US";
+    baseInputRef.current = input.trimEnd();
+    recognitionRef.current = recognition;
+
+    recognition.onresult = (e) => {
+      let spoken = "";
+      for (let i = 0; i < e.results.length; i += 1) {
+        spoken += e.results[i][0]?.transcript ?? "";
+      }
+      const prefix = baseInputRef.current;
+      const trimmed = spoken.trim();
+      setInput(prefix && trimmed ? `${prefix} ${trimmed}` : prefix || trimmed);
+    };
+
+    recognition.onerror = (e) => {
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+        setVoiceError("Microphone access denied.");
+      } else if (e.error !== "aborted" && e.error !== "no-speech") {
+        setVoiceError(`Voice error: ${e.error}`);
+      }
+    };
+
+    recognition.onend = () => {
+      recognitionRef.current = null;
+      setListening(false);
+    };
+
+    setVoiceError(null);
+    setListening(true);
+    recognition.start();
+  };
 
   const submit = async () => {
     const trimmed = input.trim();
     if (!trimmed || isLoading) return;
+    if (listening) recognitionRef.current?.stop();
     setInput("");
+    setVoiceError(null);
     await onSendMessage(trimmed);
   };
 
@@ -64,9 +144,24 @@ export function Composer({
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Message SemanticCache"
+            placeholder={listening ? "Listening…" : "Message SemanticCache"}
             disabled={isLoading}
           />
+          {voiceSupported && (
+            <IconButton
+              label={listening ? "Stop voice input" : "Voice input"}
+              icon={
+                listening ? (
+                  <Square className={styles.stopIcon} fill="currentColor" />
+                ) : (
+                  <Mic className={styles.sendIcon} />
+                )
+              }
+              onClick={toggleVoice}
+              disabled={isLoading}
+              className={listening ? styles.micListening : styles.micButton}
+            />
+          )}
           <IconButton
             type="submit"
             variant="solid"
@@ -75,6 +170,12 @@ export function Composer({
             disabled={isLoading || !input.trim()}
           />
         </form>
+
+        {voiceError && (
+          <p className={styles.voiceError} role="alert">
+            {voiceError}
+          </p>
+        )}
 
         <p className={styles.footnote}>
           Reuse ≥ {reuseThreshold.toFixed(2)} · Adapt {adaptThreshold.toFixed(2)}–
